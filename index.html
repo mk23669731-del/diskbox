@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiskBox 3D - Cloud Stream</title>
+    
+    <!-- PASTE MONETAG / HILLTOPADS VERIFICATION META TAG HERE -->
+   <meta name="monetag" content="1ae56d06cef5f0b70b12fe285dd15101">
+   
+    
+
+
+    <!-- PASTE MONETAG VIGNETTE / POPUNDER SCRIPT HERE -->
+
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #090d16 60%, #020617);
+            color: #ffffff; display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; padding: 16px;
+        }
+        .header {
+            width: 100%; max-width: 480px; display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 18px; background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px);
+            border-radius: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 22px; font-weight: 900;
+            background: linear-gradient(135deg, #38bdf8, #10b981);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .admin-btn {
+            background: linear-gradient(145deg, #1e293b, #0f172a); color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.1); padding: 7px 14px; border-radius: 10px;
+            font-size: 12px; font-weight: bold; box-shadow: 0 4px 0 #020617; cursor: pointer;
+        }
+        .admin-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #020617; }
+
+        .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; }
+
+        .card-3d {
+            width: 100%; background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            backdrop-filter: blur(15px); border-radius: 22px; padding: 22px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 18px;
+        }
+        .file-thumb-3d {
+            width: 105px; height: 105px; border-radius: 24px;
+            background: linear-gradient(135deg, #0ea5e9, #10b981);
+            display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 15px;
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4), inset 0 3px 6px rgba(255, 255, 255, 0.5);
+            transform: perspective(500px) rotateX(8deg);
+        }
+        .file-name { font-size: 18px; font-weight: 800; text-align: center; margin-bottom: 8px; word-break: break-all; color: #f8fafc; }
+        .file-meta { font-size: 12px; color: #94a3b8; background: rgba(0,0,0,0.3); padding: 5px 12px; border-radius: 20px; margin-bottom: 15px; }
+
+        .uploader-3d {
+            width: 100%; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 15px; border-radius: 14px; display: flex; align-items: center; gap: 12px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .uploader-icon {
+            width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center;
+        }
+
+        .scroll-badge {
+            background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 10px 22px; border-radius: 14px; font-size: 13px; font-weight: bold; color: #38bdf8;
+            text-align: center; margin-bottom: 16px; box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        .ad-wrapper { width: 100%; margin: 12px 0; text-align: center; }
+        .ad-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 5px; }
+        .ad-box-3d {
+            width: 100%; min-height: 250px; background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; color: #475569; font-size: 13px; overflow: hidden;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-3d-green {
+            background: linear-gradient(180deg, #10b981, #059669); color: #ffffff; border: none;
+            padding: 16px 40px; border-radius: 16px; font-size: 17px; font-weight: 900; cursor: pointer;
+            margin: 14px 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 7px 0 #047857, 0 15px 25px rgba(16, 185, 129, 0.4); transition: all 0.1s ease;
+            text-transform: uppercase;
+        }
+        .btn-3d-green:active { transform: translateY(5px); box-shadow: 0 2px 0 #047857; }
+
+        .timer-3d {
+            width: 100%; background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid #10b981;
+            padding: 24px; border-radius: 20px; text-align: center; margin: 15px 0;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
+        }
+        .timer-number { font-size: 46px; font-weight: 900; color: #10b981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); margin: 8px 0; }
+        .video-3d {
+            width: 100%; border-radius: 18px; overflow: hidden; background: #000; margin: 15px 0;
+            border: 2px solid rgba(56, 189, 248, 0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+        video { width: 100%; max-height: 320px; display: block; }
+
+        .hidden { display: none !important; }
+        input, textarea {
+            width: 100%; padding: 13px; margin: 8px 0 14px; border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15); background: #090d16; color: white;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.6); font-size: 13px;
+        }
+        textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
+        .link-result {
+            width: 100%; margin-top: 15px; background: #090d16; padding: 14px;
+            border-radius: 14px; border: 1px solid #10b981;
+        }
+        .badge-count { background: #10b981; color: #000; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">▶ DiskBox 3D</div>
+        <button class="admin-btn" onclick="toggleAdmin()">⚙ Admin</button>
+    </div>
+
+    <!-- MAIN USER VIEW -->
+    <div id="userView" class="container">
+        <div class="card-3d">
+            <div class="file-thumb-3d">🎬</div>
+            <div class="file-name" id="displayTitle">Loading_File...</div>
+            <div class="file-meta">👁 3.8K Views &nbsp;•&nbsp; ⚡ HD Stream &nbsp;•&nbsp; 🔒 Verified</div>
+
+            <div class="uploader-3d">
+                <div class="uploader-icon">DB</div>
+                <div>
+                    <div style="font-size: 10px; color: #64748b; font-weight: bold;">UPLOADED BY</div>
+                    <div style="font-size: 14px; font-weight: bold; color: #f8fafc;">Official_Admin</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-badge">Scroll down to open file ⌄</div>
+
+        <!-- AD SLOT 1 -->
+        <div class="ad-wrapper">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-box-3d" id="adSlot1">
+                <!-- PASTE 300x250 BANNER AD 1 HERE -->
+                Advertisement 1
+            </div>
+        </div>
+
+        <!-- AD SLOT 2 -->
+        <div class="ad-wrapper">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-box-3d" id="adSlot2">
+                <!-- PASTE 300x250 BANNER AD 2 HERE -->
+                Advertisement 2
+            </div>
+        </div>
+
+        <!-- 3D OPEN FILE BUTTON -->
+        <button id="openFileBtn" class="btn-3d-green" onclick="startCountdown()">
+            ↗ Open File
+        </button>
+
+        <!-- 40 SECOND TIMER -->
+        <div id="timerSection" class="timer-3d hidden">
+            <p style="font-size: 14px; color: #cbd5e1;">Preparing your secure video stream...</p>
+            <div class="timer-number" id="countdownText">40</div>
+            <p style="font-size: 12px; color: #94a3b8;">Your file will unlock automatically</p>
+        </div>
+
+        <!-- VIDEO PLAYER -->
+        <div id="videoSection" class="video-3d hidden">
+            <video id="mainVideo" controls playsinline>
+                <source id="videoSource" src="" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- AD SLOT 3 -->
+        <div class="ad-wrapper">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-box-3d" id="adSlot3">
+                <!-- PASTE 300x250 BANNER AD 3 HERE -->
+                Advertisement 3
+            </div>
+        </div>
+
+        <!-- AD SLOT 4 -->
+        <div class="ad-wrapper">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-box-3d" id="adSlot4">
+                <!-- PASTE 300x250 BANNER AD 4 HERE -->
+                Advertisement 4
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="loginSection" class="card-3d hidden">
+        <h3 style="margin-bottom: 15px; color: #38bdf8;">🔒 Admin Access</h3>
+        <input type="password" id="adminPass" placeholder="Enter Password">
+        <button class="btn-3d-green" style="width: 100%; padding: 14px;" onclick="checkLogin()">Login</button>
+    </div>
+
+    <!-- ADMIN PANEL (60 Videos - Individual 1-by-1 Links) -->
+    <div id="adminSection" class="card-3d hidden" style="align-items: flex-start;">
+        <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="color: #10b981;">⚙ 60 Video URL Generator</h3>
+            <span class="badge-count">Max 60</span>
+        </div>
+        
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 8px; line-height: 1.4;">
+            Paste up to 60 video links (one per line). Each video gets its own separate URL:<br>
+            <b>Title | https://video.mp4</b>
+        </p>
+
+        <textarea id="bulkInput" placeholder="Video 1 | https://site.com 2 | https://site.com"></textarea>
+        
+        <button class="btn-3d-green" style="width: 100%; padding: 14px;" onclick="generateIndividualLinks()">🔗 Generate Individual URLs</button>
+
+        <!-- ಪ್ರತಿಯೊಂದು ವಿಡಿಯೋಗೂ ಪ್ರತ್ಯೇಕ ಕಾರ್ಡ್ ಮತ್ತು ಕಾಪಿ ಬಟನ್ ಇಲ್ಲಿ ಬರುತ್ತದೆ -->
+        <div id="individualResults" style="width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "1234";
+        const DIRECT_AD_LINK = "https://google.com"; 
+        let currentVideoUrl = "";
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const videoData = urlParams.get('v');
+            const titleData = urlParams.get('t');
+
+            if (videoData) {
+                try {
+                    currentVideoUrl = atob(videoData);
+                    document.getElementById('displayTitle').innerText = titleData ? decodeURIComponent(titleData) : "Stream_Video.mp4";
+                } catch (e) {
+                    document.getElementById('displayTitle').innerText = "Invalid Video Link!";
+                }
+            } else {
+                document.getElementById('displayTitle').innerText = "No File Selected";
+            }
+        };
+
+        function startCountdown() {
+            if (!currentVideoUrl) {
+                alert("No video file found! Please open a valid link.");
+                return;
+            }
+
+            if (DIRECT_AD_LINK !== "https://google.com") {
+                window.open(DIRECT_AD_LINK, "_blank");
+            }
+
+            document.getElementById('openFileBtn').classList.add('hidden');
+            document.getElementById('timerSection').classList.remove('hidden');
+
+            let timeLeft = 40;
+            const countdownEl = document.getElementById('countdownText');
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownEl.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('timerSection').classList.add('hidden');
+                    document.getElementById('videoSection').classList.remove('hidden');
+                    document.getElementById('videoSource').src = currentVideoUrl;
+                    const vid = document.getElementById('mainVideo');
+                    vid.load();
+                    vid.play();
+                }
+            }, 1000);
+        }
+
+        function toggleAdmin() {
+            document.getElementById('userView').classList.add('hidden');
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+        }
+
+        function checkLogin() {
+            if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('adminSection').classList.remove('hidden');
+            } else {
+                alert("Incorrect Password!");
+            }
+        }
+
+        function generateIndividualLinks() {
+            const rawText = document.getElementById('bulkInput').value.trim();
+            if (!rawText) {
+                alert("Please paste at least one video link!");
+                return;
+            }
+
+            const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            if (lines.length > 60) {
+                alert("Maximum 60 videos allowed at once!");
+                return;
+            }
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const container = document.getElementById('individualResults');
+            container.innerHTML = "";
+
+            lines.forEach((line, index) => {
+                let title = "Video_" + (index + 1);
+                let url = line;
+
+                if (line.includes('|')) {
+                    const parts = line.split('|');
+                    title = parts[0].trim() || title;
+                    url = parts[1].trim();
+                }
+
+                const shareLink = `${baseUrl}?v=${btoa(url)}&t=${encodeURIComponent(title)}`;
+
+                const itemCard = document.createElement('div');
+                itemCard.style.cssText = "background:#090d16; border:1px solid #334155; padding:12px; border-radius:12px; width:100%;";
+                itemCard.innerHTML = `
+                    <div style="font-size:13px; font-weight:bold; color:#f8fafc; margin-bottom:4px;">${index + 1}. ${title}</div>
+                    <div style="font-size:11px; color:#38bdf8; word-break:break-all; margin-bottom:8px;">${shareLink}</div>
+                    <button onclick="copySingleLink(this, '${shareLink}')" style="background:#10b981; color:#000; border:none; padding:7px 14px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer; width:100%;">📋 Copy URL ${index + 1}</button>
+                `;
+                container.appendChild(itemCard);
+            });
+        }
+
+        function copySingleLink(btn, link) {
+            navigator.clipboard.writeText(link).then(() => {
+                const oldText = btn.innerText;
+                btn.innerText = "✅ Copied!";
+                btn.style.background = "#38bdf8";
+                setTimeout(() => {
+                    btn.innerText = oldText;
+                    btn.style.background = "#10b981";
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
